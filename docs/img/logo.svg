@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1204" role="img" aria-label="라온트리 로고 Since 2018">
+  <rect x="0" y="0" width="1280" height="1204" fill="#222"/>
+  <rect x="38" y="38" width="1204" height="1128" fill="#f3f3f3"/>
+  <clipPath id="inner"><rect x="38" y="38" width="1204" height="1128"/></clipPath>
+  <g clip-path="url(#inner)" fill="none" stroke="#222" stroke-width="50" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150 20 C 420 40 530 160 556 290 L 580 437"/>
+    <path d="M289 281 L 289 437 C 289 620 430 760 612 760 L 665 760 C 850 760 988 620 988 437 L 988 281 L 1057 281 C 1112 281 1152 325 1152 376 C 1152 427 1110 470 1057 470 L 1050 470"/>
+  </g>
+  <path fill="#222" d="M400 525 C 480 487 560 480 628 522 C 700 560 810 555 890 525 C 850 620 755 685 645 685 C 535 685 440 620 400 525 Z"/>
+  <path fill="#222" d="M697 460 L 720 408 C 755 335 830 328 861 328 C 875 328 886 340 886 353 C 886 366 875 377 861 377 C 840 377 825 381 810 387 C 848 390 875 404 889 423 C 899 436 894 452 882 459 C 870 465 856 461 849 452 C 820 420 750 440 745 444 Z"/>
+  <rect x="180" y="872" width="920" height="218" rx="109" fill="#222"/>
+  <text x="640" y="1026" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',Arial,sans-serif" font-weight="700" font-size="128" fill="#f3f3f3">Since 2018</text>
+</svg>

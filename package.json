@@ -1,0 +1,35 @@
+{
+  "name": "raontree-cost-calculator",
+  "private": true,
+  "version": "0.2.0",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "verify": "npm run typecheck && npm test && zsh -c 'npm run build >/dev/null && T=$(mktemp -d) && node tools/single-file.mjs dist $T/app.html && node tools/smoke-test.mjs $T/app.html && node tools/update-test.mjs $T/app.html; r=$?; rm -rf $T; exit $r' && node tools/check-public.mjs",
+    "dist": "zsh tools/build_dist.sh",
+    "private": "zsh tools/build_private.sh"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.97.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}

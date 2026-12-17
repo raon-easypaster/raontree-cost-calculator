@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>라온트리 원가 계산기 사용설명서</title>
+<style>
+  :root { --brown: #4a3226; --cream: #f8f3ea; --line: #e3d8c8; --green: #2f6b4f; --muted: #7a6a5c; --amber: #fff6dd; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; color: #2b211b; background: var(--cream); line-height: 1.75; font-size: 17px; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
+  header { display: flex; gap: 1rem; align-items: center; border-bottom: 3px solid var(--brown); padding-bottom: 1rem; }
+  header h1 { margin: 0; font-size: 1.7rem; color: var(--brown); }
+  header p { margin: 0.2rem 0 0; color: var(--muted); }
+  h2 { color: var(--brown); border-left: 6px solid var(--green); padding-left: 0.6rem; margin-top: 2.6rem; }
+  h3 { color: var(--brown); margin-top: 1.6rem; }
+  img.shot { width: 100%; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.06); background: #fff; }
+  figure { margin: 1rem 0; }
+  figcaption { color: var(--muted); font-size: 0.9rem; text-align: center; }
+  .tip, .warn { border-radius: 10px; padding: 0.8rem 1rem; margin: 1rem 0; }
+  .tip { background: #eef6f0; border: 1px solid #cfe5d6; }
+  .warn { background: var(--amber); border: 1px solid #ead28f; }
+  table { border-collapse: collapse; width: 100%; background: #fff; margin: 0.8rem 0; }
+  th, td { border: 1px solid var(--line); padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #f3ebdf; }
+  ol li, ul li { margin: 0.25rem 0; }
+  nav.toc { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem 1.2rem; }
+  nav.toc ol { margin: 0.3rem 0; }
+  a { color: var(--green); }
+  kbd { border: 1px solid #bbb; border-bottom-width: 2px; border-radius: 4px; padding: 0 0.3rem; background: #fff; font-size: 0.9em; }
+  .phone { max-width: 300px; display: block; margin: 0 auto; }
+  footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+  @media print {
+    body { background: #fff; font-size: 12pt; }
+    .wrap { max-width: none; padding: 0; }
+    h2 { break-before: page; }
+    h2:first-of-type { break-before: auto; }
+    figure, .tip, .warn, table { break-inside: avoid; }
+    nav.toc a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>라온트리 원가 계산기 사용설명서</h1>
+    <p>재료 가격 → 로스팅 → 레시피 → 메뉴별 원가·원가율 → 고정비·손익분기까지</p>
+  </div>
+</header>
+
+<nav class="toc">
+  <strong>차례</strong>
+  <ol>
+    <li><a href="#start">설치하고 켜기 (맥·윈도우)</a></li>
+    <li><a href="#data">자료가 저장되는 곳과 백업</a></li>
+    <li><a href="#order">처음 쓰는 순서</a></li>
+    <li><a href="#ingredients">재료 등록</a></li>
+    <li><a href="#roasting">로스팅·원두 혼합</a></li>
+    <li><a href="#menus">메뉴와 레시피</a></li>
+    <li><a href="#prices">가격 일괄 입력</a></li>
+    <li><a href="#fixed">고정비와 손익분기</a></li>
+    <li><a href="#dashboard">대시보드 보기</a></li>
+    <li><a href="#settings">설정·백업·매장 정보</a></li>
+    <li><a href="#update">새 버전 받기 (업데이트)</a></li>
+    <li><a href="#rules">계산 방법</a></li>
+    <li><a href="#faq">자주 묻는 질문</a></li>
+  </ol>
+</nav>
+
+<h2 id="start">1. 설치하고 켜기</h2>
+<p>설치 프로그램이 없습니다. 압축을 풀고 파일을 두 번 누르면 브라우저에서 열립니다. 인터넷이 없어도 됩니다.</p>
+<h3>맥</h3>
+<ol>
+  <li><code>RaontreeCost-mac.zip</code>을 받아 두 번 눌러 압축을 풉니다.</li>
+  <li>생긴 <b>라온트리원가계산기</b> 폴더를 통째로 <b>[문서]</b> 폴더로 옮깁니다.</li>
+  <li>폴더 안의 <b>라온트리 원가 계산기</b> 앱을 두 번 누릅니다.
+    <ul>
+      <li>"확인되지 않은 개발자" 때문에 열리지 않으면: 앱을 <b>오른쪽 클릭 → [열기] → [열기]</b>.</li>
+      <li>그래도 막히면 같은 폴더의 <b>라온트리원가계산기.html</b>을 두 번 누르세요. 똑같이 열립니다.</li>
+    </ul>
+  </li>
+</ol>
+<h3>윈도우</h3>
+<ol>
+  <li><code>RaontreeCost-windows.zip</code>을 받아 <b>오른쪽 클릭 → [압축 풀기]</b>를 합니다. (zip 안에서 바로 열지 마세요.)</li>
+  <li>풀린 <b>RaontreeCost</b> 폴더를 <b>[문서]</b>로 옮깁니다.</li>
+  <li><b>RaontreeCost.html</b>을 두 번 누릅니다. (또는 <b>Start.bat</b>) — "Windows의 PC 보호" 창이 뜨면 <b>[추가 정보] → [실행]</b>.</li>
+</ol>
+<h3>설치 없이 웹에서</h3>
+<p>다운로드 페이지의 <b>[웹에서 바로 쓰기]</b>를 누르면 휴대폰·태블릿에서도 바로 씁니다. 휴대폰 브라우저 메뉴의 <b>홈 화면에 추가</b>를 하면 앱처럼 열 수 있습니다.</p>
+
+<h2 id="data">2. 자료가 저장되는 곳과 백업</h2>
+<div class="warn">
+  <b>입력한 자료는 그 기기의 그 브라우저 안에만 저장됩니다.</b> 서버로 보내지 않습니다.
+  <ul>
+    <li>크롬으로 입력하고 사파리로 열면 빈 상태(기본 데이터)로 보입니다. <b>늘 같은 브라우저로 여세요.</b></li>
+    <li>매장 PC와 휴대폰은 자료가 따로입니다. 옮기려면 백업 파일을 내려받아 다른 기기에서 복원합니다.</li>
+    <li>브라우저의 방문 기록·사이트 데이터를 지우면 자료가 사라질 수 있습니다.</li>
+  </ul>
+</div>
+<div class="tip"><b>백업 습관:</b> 가격을 크게 바꾼 날에는 <b>설정·백업 → [백업 파일 내려받기]</b>를 누르세요. <code>.json</code> 파일 하나에 모든 자료가 담깁니다.</div>
+<p>새 버전을 받았을 때는 폴더를 새 것으로 바꾸고 <b>같은 브라우저</b>로 열면 자료가 그대로 남아 있습니다.</p>
+
+<h2 id="order">3. 처음 쓰는 순서</h2>
+<p>처음 열면 <b>기본 데이터</b>가 들어 있습니다. 메뉴 이름·판매가·재료 가격·레시피 사용량은 모두 <b>가상 예시</b>(보라색 표시)입니다. 아래 순서로 자기 매장 값으로 바꿔 가세요. <b>가격 입력</b> 화면에서 판매가를 한 번에 바꿀 수 있습니다.</p>
+<ol>
+  <li><b>재료</b>: 우유·시럽·컵 같은 재료의 실제 구매가격을 넣습니다. (가격 입력 화면에서 한 번에 넣어도 됩니다.)</li>
+  <li><b>로스팅</b>: 생두를 재료로 등록하고, 로스팅 배치(투입량·배출량)를 넣으면 원두 g당 원가가 나옵니다.</li>
+  <li><b>메뉴</b>: 각 메뉴의 레시피에 재료와 사용량을 넣습니다.</li>
+  <li><b>고정비</b>: 월세·인건비 등을 넣고 하루 예상 판매량을 넣습니다.</li>
+  <li><b>대시보드</b>에서 목표 원가율을 넘는 메뉴를 확인합니다.</li>
+</ol>
+<p>다른 매장에서 처음부터 시작하려면 <b>설정·백업 → [모두 지우고 빈 상태로 시작]</b>을 누르고 <b>매장 정보</b>를 바꾸세요.</p>
+
+<h2 id="ingredients">4. 재료 등록</h2>
+<figure><img class="shot" src="img/ingredients.png" alt="재료 화면" /><figcaption>재료 화면 — 단위당 원가와 그 재료를 쓰는 메뉴 수가 보입니다</figcaption></figure>
+<ol>
+  <li><b>[+ 재료 추가]</b>를 누릅니다.</li>
+  <li>이름, 분류, 구매금액(결제한 금액), 구매량, 단위(kg·g·L·ml·개)를 넣습니다. 예: 우유 2,500원 / 1 L.</li>
+  <li>필요하면 <b>손실률</b>(버리는 양, %)과 <b>환산값</b>(1ml당 g, 1개당 g, 1펌프당 ml)을 넣습니다. 환산값이 있어야 "L로 산 것을 g로 쓰기" 같은 계산이 됩니다.</li>
+</ol>
+<p><b>가격이 바뀌었을 때</b>는 재료를 열어 <b>'새 구매가로 기록'</b>을 고르고 새 금액을 넣으세요. 이전 가격은 이력으로 남고, 그 재료를 쓰는 모든 메뉴의 원가가 바로 다시 계산됩니다. 잘못 넣은 값을 고칠 때만 <b>'최근 기록 고치기'</b>를 고릅니다.</p>
+<div class="tip">메뉴에서 쓰고 있는 재료를 지우려 하면 원가 계산이 끊긴다고 알려 줍니다. 더 사지 않는 재료는 지우지 말고 <b>[대신 보관하기]</b>를 누르세요. 보관한 재료는 "보관한 재료 보기"에서 다시 볼 수 있습니다.</div>
+
+<h2 id="roasting">5. 로스팅·원두 혼합</h2>
+<figure><img class="shot" src="img/roasting.png" alt="로스팅 화면" /><figcaption>로스팅 화면 — 원두 품목, 최근 배치, g당 원가</figcaption></figure>
+<ol>
+  <li>생두는 <b>재료</b> 화면에서 분류를 <b>생두</b>로 등록합니다.</li>
+  <li>로스팅 화면에서 <b>[+ 로스팅 배치 등록]</b>을 누르고 원두 품목을 고른 뒤(처음이면 새로 만들기) 투입 생두(여러 종류는 '생두 추가')·투입 중량·배출 중량·배치 추가비용(가스비 등)을 넣습니다.</li>
+  <li>원두 g당 원가 = (생두 값 + 배치 추가비용) ÷ 배출 중량. 메뉴는 <b>가장 최근 배치</b>를 씁니다. 배치마다 그때의 원가가 따로 남습니다.</li>
+  <li><b>[+ 원두 혼합 추가]</b>: 볶은 원두 여러 개를 비율(%)이나 무게(g)로 섞은 것입니다. 하우스 블렌드처럼 쓰면 됩니다.</li>
+</ol>
+<div class="warn">원두 100g 메뉴처럼 원두를 쓰는 메뉴는, 그 원두의 배치를 하나라도 넣어야 원가가 계산됩니다. 그 전에는 "확인 필요"로 표시됩니다.</div>
+
+<h2 id="menus">6. 메뉴와 레시피</h2>
+<figure><img class="shot" src="img/menus.png" alt="메뉴 목록" /><figcaption>메뉴 목록 — 원가율, 레시피 입력 필요 표시</figcaption></figure>
+<figure><img class="shot" src="img/menus_menu_latte_hot.png" alt="메뉴 수정 화면" /><figcaption>메뉴·레시피 수정 — 오른쪽에 결과가 바로 계산됩니다</figcaption></figure>
+<ol>
+  <li>메뉴를 누르거나 <b>[+ 새 메뉴]</b>를 누릅니다.</li>
+  <li>판매가격과 <b>목표 원가율</b>(예: 35%)을 넣습니다.</li>
+  <li><b>레시피 재료</b>에서 재료·원두·원두 혼합을 고르고 사용량과 단위를 넣습니다.
+    <ul>
+      <li><b>사용 가능 비율</b>: 그라인더 퍼지처럼 일부가 버려지면 97% 등으로 넣습니다.</li>
+      <li><b>한 배치 완성 수량</b>: 시럽·콜드브루처럼 한 번에 여러 잔을 만들면 그 잔 수를 넣고, 사용량은 한 배치 기준으로 넣습니다.</li>
+    </ul>
+  </li>
+  <li><b>포장 구성</b>: 매장용·포장용(컵·뚜껑·빨대·홀더)을 따로 넣으면 매장과 포장 원가가 각각 나옵니다.</li>
+  <li><b>[저장]</b>을 누릅니다.</li>
+</ol>
+<p>오른쪽 결과에서 한 잔 재료비, 직접원가(재료+포장), 원가율, 목표 판매가(100원 올림), <b>고정비까지 뺀 금액</b>을 봅니다.</p>
+<ul>
+  <li><b>원가 스냅샷</b>: 지금 원가를 기록해 두고, 나중에 재료 가격이 바뀌었을 때 얼마나 달라졌는지 비교합니다.</li>
+  <li><b>복제·변형</b>: ICE 메뉴나 샷 추가, 우유 바꾸기(오트 등) 메뉴를 기존 메뉴에서 만들어 냅니다.</li>
+  <li><b>인쇄 화면</b>: 직원용 레시피 카드를 인쇄합니다.</li>
+</ul>
+<table>
+  <tr><th>표시</th><th>뜻</th></tr>
+  <tr><td>가상 레시피</td><td>연습용 사용량·재료 가격이 들어 있음. 실제 값으로 고쳐 주세요.</td></tr>
+  <tr><td>레시피 입력 필요</td><td>판매가만 있고 레시피가 비어 있음.</td></tr>
+  <tr><td>확인 필요</td><td>계산할 수 없는 줄이 있음(배치 없는 원두, 환산값 없는 단위 등). 이유가 함께 나옵니다.</td></tr>
+  <tr><td>목표 초과</td><td>원가율이 목표 원가율보다 높음.</td></tr>
+</table>
+
+<h2 id="prices">7. 가격 일괄 입력</h2>
+<figure><img class="shot" src="img/prices.png" alt="가격 일괄 입력" /><figcaption>가격 일괄 입력 — 표에서 금액만 바꾸고 한 번에 저장</figcaption></figure>
+<p>처음 설정하거나 가격이 한꺼번에 바뀌었을 때 가장 빠른 방법입니다.</p>
+<ul>
+  <li><b>메뉴 판매가</b> 탭: 새 판매가 칸에 금액을 넣고 <kbd>Enter</kbd>로 다음 칸으로 넘어갑니다. 바뀐 줄은 초록색으로 보입니다.</li>
+  <li><b>재료 구매가</b> 탭: 구매금액·구매량·단위를 바꾸면 새 단가와 오르내린 비율(▲▼)이 바로 보입니다. 저장하면 각 재료의 가격 이력에 새 기록으로 쌓입니다. 구매일과 메모(예: 12월 거래처 단가)를 함께 남길 수 있습니다.</li>
+  <li>잘못된 값(글자, 0 이하 구매량 등)이 있으면 그 칸이 빨갛게 표시되고 저장되지 않습니다.</li>
+</ul>
+<img class="shot phone" src="img/mobile_prices.png" alt="휴대폰 화면" />
+
+<h2 id="fixed">8. 고정비와 손익분기</h2>
+<figure><img class="shot" src="img/fixed.png" alt="고정비 화면" /><figcaption>고정비 화면</figcaption></figure>
+<ol>
+  <li>전기세·상하수도비·가스비·월세·대출 이자·인건비1~3 칸에 금액을 넣습니다. 금액을 비워 두면 "미입력"으로 따로 세고 0원으로 치지 않습니다.</li>
+  <li>보험료처럼 1년에 한 번 내는 것은 주기를 <b>매년</b>으로 바꾸면 12로 나눠 계산합니다.</li>
+  <li>없는 항목은 아래 <b>항목 추가</b>에서 직접 넣거나, <b>자주 빠뜨리는 항목</b> 버튼(관리비, 4대보험 사업주 부담분, 퇴직금 적립, 주휴수당, 세무 수수료, 렌탈, 장비 수리 적립 등)을 누릅니다.</li>
+  <li><b>월 영업일수</b>와 <b>하루 예상 판매량</b>(잔·개)을 넣습니다.</li>
+</ol>
+<table>
+  <tr><th>보이는 값</th><th>계산</th></tr>
+  <tr><td>월 고정비 합계</td><td>입력된 항목의 월 금액 합</td></tr>
+  <tr><td>영업일 하루 고정비</td><td>월 고정비 ÷ 월 영업일수</td></tr>
+  <tr><td>한 잔당 고정비</td><td>월 고정비 ÷ (하루 예상 판매량 × 영업일수)</td></tr>
+  <tr><td>손익분기 판매량</td><td>월 고정비 ÷ 한 잔 평균 남는 돈(판매가 − 재료·포장비), 올림</td></tr>
+</table>
+<div class="tip">예: 월 고정비 180만 원, 영업일 26일, 하루 100잔 → 하루 고정비 69,231원, 한 잔당 692원.</div>
+<p>카드 수수료·부가세·소득세는 매출에 따라 달라지므로 고정비에 넣지 않습니다. 손익분기의 "평균 남는 돈"은 원가가 계산된 메뉴들의 단순 평균이라, 실제로 어떤 메뉴가 많이 팔리는지는 반영하지 않습니다.</p>
+
+<h2 id="dashboard">9. 대시보드 보기</h2>
+<figure><img class="shot" src="img/dashboard.png" alt="대시보드" /><figcaption>대시보드</figcaption></figure>
+<ul>
+  <li><b>매장/포장</b> 단추로 비교 기준을 바꿉니다.</li>
+  <li>목표 초과 메뉴와 확인 필요 메뉴가 위에 모입니다. 누르면 그 메뉴가 열립니다.</li>
+  <li>고정비 한 줄 요약, 메뉴별 원가 비교표(종류·핫/아이스·크기로 걸러 보기), 최근 재료 가격 변경과 영향받은 메뉴가 보입니다.</li>
+</ul>
+
+<h2 id="settings">10. 설정·백업·매장 정보</h2>
+<figure><img class="shot" src="img/settings.png" alt="설정 화면" /><figcaption>설정·백업</figcaption></figure>
+<ul>
+  <li><b>매장 정보</b>: 매장 이름·주소·전화. 화면 맨 아래와 레시피 인쇄 카드에 나옵니다.</li>
+  <li><b>기본값</b>: 새 메뉴의 기본 목표 원가율, 기본 비교 기준(매장/포장).</li>
+  <li><b>JSON 전체 백업 / 복원</b>: 복원 전에 지금 자료를 먼저 내려받도록 안내합니다. 잘못된 파일이면 복원하지 않고 지금 자료를 그대로 둡니다.</li>
+  <li><b>표 내려받기 (CSV)</b>: 재료표·메뉴 비교표(포장/매장)를 엑셀에서 열 수 있는 파일로 받습니다.</li>
+  <li><b>초기화</b>: 기본 데이터로 되돌리기, 또는 모두 지우고 빈 상태로 시작.</li>
+</ul>
+
+<h2 id="update">11. 새 버전 받기 (업데이트)</h2>
+<ul>
+  <li>켤 때와 6시간마다 새 버전이 있는지 확인합니다. GitHub에서 버전 번호와 설명만 받고, 이쪽 자료는 보내지 않습니다.</li>
+  <li>새 버전이 있으면 <b>"새 버전이 있습니다"</b> 창이 뜹니다. <b>[지금 업데이트]</b>를 누르세요. <b>[나중에]</b>를 누르면 하루 동안 다시 묻지 않고, 위쪽 <b>🔔 새 버전</b> 단추로 언제든 다시 열 수 있습니다.</li>
+  <li><b>맥:</b> "열까요?"라고 물으면 [열기/허용]을 누르세요. 앱이 새 버전을 받아 확인값(SHA256)이 맞을 때만 바꿔 넣고 새 탭으로 엽니다. 폴더의 앱을 다시 눌러 켤 때도 새 버전이 있으면 먼저 묻습니다.</li>
+  <li><b>윈도우:</b> 브라우저 탭을 닫고 <b>Start.bat</b>을 다시 누르면 받아서 설치한 뒤 엽니다.</li>
+  <li><b>웹판:</b> 누르면 새 버전으로 다시 불러옵니다.</li>
+  <li>자료는 그대로 남습니다. 예전 버전 파일은 폴더 안 <b>이전 버전</b>(윈도우는 <b>previous</b>)에 한 벌 남깁니다.</li>
+  <li>알림이 필요 없으면 <b>설정·백업 → 프로그램 버전</b>에서 끌 수 있습니다.</li>
+  <li>v0.1.0에는 이 기능이 없어서, 한 번만 새 zip을 받아 폴더를 바꿔 넣어야 합니다. 같은 자리에 같은 이름으로 넣으면 자료가 그대로 보입니다.</li>
+</ul>
+
+<h2 id="rules">12. 계산 방법</h2>
+<ul>
+  <li>모든 금액은 <b>결제금액 기준</b>입니다. 부가세를 따로 빼지 않습니다(1.1로 나누지 않음). 세무 신고용 계산이 아닙니다.</li>
+  <li>재료 단위당 원가 = 구매금액 ÷ (구매량 × (1 − 손실률)).</li>
+  <li>원두 g당 원가 = (투입 생두 값 + 배치 추가비용) ÷ 배출 중량. 메뉴는 가장 최근 배치를 씁니다.</li>
+  <li>레시피 줄 원가 = 사용량 × 단위당 원가 ÷ 사용 가능 비율.</li>
+  <li>한 잔 재료비 = 레시피 전체 재료비 ÷ 한 배치 완성 수량. 직접원가 = 한 잔 재료비 + 포장비.</li>
+  <li>원가율 = 원가 ÷ 판매가 × 100. 목표 판매가 = 원가 ÷ 목표 원가율, 100원 단위 올림.</li>
+  <li>숫자가 아닌 값이나 빈칸을 0으로 바꿔 계산하지 않습니다. 계산할 수 없으면 "확인 필요"와 이유를 보여 줍니다.</li>
+</ul>
+<div class="tip">검증 예: 원두 20g(g당 18.82원) + 우유 200ml(500원) + 포장 180원 → 카페라떼 포장 직접원가 <b>1,056.47원</b>.</div>
+
+<h2 id="faq">13. 자주 묻는 질문</h2>
+<h3>Q. 다른 컴퓨터에서 열었더니 자료가 없어요.</h3>
+<p>자료는 기기·브라우저마다 따로입니다. 원래 컴퓨터에서 <b>백업 파일 내려받기</b> → 새 컴퓨터에서 <b>복원</b>하세요.</p>
+<h3>Q. 핫/아이스를 따로 만들고 싶어요.</h3>
+<p>메뉴 목록에서 <b>[복제·변형]</b>을 누르고 온도를 바꾼 뒤 컵·얼음 등을 고치세요.</p>
+<h3>Q. 원두 메뉴가 "확인 필요"로 나와요.</h3>
+<p>그 원두의 로스팅 배치가 없습니다. 로스팅 화면에서 배치를 넣으세요.</p>
+<h3>Q. 사용량 단위를 바꿨더니 오류가 나요.</h3>
+<p>예: L로 산 우유를 g로 쓰려면 우유 재료에 "1ml당 g(밀도)" 환산값이 있어야 합니다. 재료 화면에서 넣어 주세요.</p>
+<h3>Q. 맥에서 앱이 "손상되었다"며 열리지 않아요.</h3>
+<p>폴더 안의 <b>라온트리원가계산기.html</b>을 두 번 누르면 똑같이 쓸 수 있습니다.</p>
+
+<footer>
+  라온트리 원가 계산기 · MIT 라이선스<br />
+  이 설명서는 인쇄할 수 있습니다 (<kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>P</kbd>).
+</footer>
+</div>
+</body>
+</html>
