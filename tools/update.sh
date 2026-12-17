@@ -7,10 +7,12 @@ set -u
 DIR="${1:-}"; CMD="${2:-}"; VER="${3:-}"
 REPO="raon-easypaster/raontree-cost-calculator"
 API="${RAONTREE_UPDATE_API:-https://api.github.com/repos/$REPO/releases/latest}"
+PAGE="${RAONTREE_UPDATE_PAGE:-https://github.com/$REPO/releases/latest}"
 DL="${RAONTREE_UPDATE_DL:-https://github.com/$REPO/releases/download}"
 if [ "${RAONTREE_UPDATE_TEST:-}" != "1" ]; then
   API="https://api.github.com/repos/$REPO/releases/latest"
   DL="https://github.com/$REPO/releases/download"
+  PAGE="https://github.com/$REPO/releases/latest"
 fi
 ASSET="RaontreeCost-app.html"
 MAX=$((20 * 1024 * 1024))
@@ -32,6 +34,8 @@ CUR="$(version_of "$HTML")"; [ -n "$CUR" ] || CUR=0.0.0
 case "$CMD" in
   check)
     TAG="$(curl -fsSL --max-time 8 -H 'Accept: application/vnd.github+json' "$API" 2>/dev/null | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"v\{0,1\}\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)".*/\1/p' | head -1)"
+    # API 횟수 제한(시간당 60번)에 걸리면 releases/latest 페이지가 넘겨 주는 주소(…/tag/v버전)로 알아냄
+    [ -n "$TAG" ] || TAG="$(curl -fsSI --max-time 8 "$PAGE" 2>/dev/null | tr -d '\r' | sed -n 's#^[Ll]ocation:.*/tag/v\{0,1\}\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)$#\1#p' | head -1)"
     [ -n "$TAG" ] || { echo "OFFLINE"; exit 0; }
     if newer "$TAG" "$CUR"; then echo "NEW $TAG"; else echo "SAME $CUR"; fi
     ;;

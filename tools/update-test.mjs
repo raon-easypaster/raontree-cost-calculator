@@ -18,8 +18,11 @@ const sha = (s) => createHash('sha256').update(s).digest('hex')
 let sums = `${sha(NEW)}  RaontreeCost-app.html\n`
 let tag = 'v99.0.0'
 const hits = []
+let apiLimited = false
 const srv = createServer((req, res) => {
   hits.push(req.url)
+  if (req.url === '/api' && apiLimited) { res.statusCode = 403; return res.end('{"message":"API rate limit exceeded"}') }
+  if (req.url === '/page') { res.statusCode = 302; res.setHeader('Location', `https://github.com/raon-easypaster/raontree-cost-calculator/releases/tag/${tag}`); return res.end() }
   if (req.url === '/api') return res.end(JSON.stringify({ tag_name: tag, body: '## 새로 생긴 것\n- 시험' }))
   if (req.url === `/dl/${tag}/SHA256SUMS.txt`) return res.end(sums)
   if (req.url === `/dl/${tag}/RaontreeCost-app.html`) return res.end(NEW)
@@ -28,7 +31,7 @@ const srv = createServer((req, res) => {
 })
 await new Promise((r) => srv.listen(0, '127.0.0.1', r))
 const url = `http://127.0.0.1:${srv.address().port}`
-const env = { ...process.env, RAONTREE_UPDATE_TEST: '1', RAONTREE_UPDATE_API: `${url}/api`, RAONTREE_UPDATE_DL: `${url}/dl` }
+const env = { ...process.env, RAONTREE_UPDATE_TEST: '1', RAONTREE_UPDATE_API: `${url}/api`, RAONTREE_UPDATE_DL: `${url}/dl`, RAONTREE_UPDATE_PAGE: `${url}/page` }
 // 서버가 같은 프로세스 안에 있으므로 꼭 비동기로 돌린다 (동기로 돌리면 서버가 응답하지 못함)
 const run = (dir, args, e = env) =>
   new Promise((resolve) => {
@@ -60,6 +63,12 @@ try {
   const d1 = fresh('a')
   let out = await run(d1, ['check'])
   check('새 버전을 알아본다 (0.1.0 → 99.0.0)', out === 'NEW 99.0.0', out)
+
+  // 1-2. API 횟수 제한에 걸려도 releases/latest 페이지로 새 버전을 알아냄 (v0.2.0 배포 뒤 실제로 겪은 문제)
+  apiLimited = true
+  out = await run(d1, ['check'])
+  check('GitHub API 횟수 제한에 걸려도 releases/latest 페이지로 새 버전을 알아본다', out === 'NEW 99.0.0', out)
+  apiLimited = false
 
   // 2. 확인값이 틀리면 설치하지 않음
   sums = `${'0'.repeat(64)}  RaontreeCost-app.html\n`
@@ -99,7 +108,7 @@ try {
   check('시험이 아니면 환경 변수로 받는 주소를 바꿀 수 없다', hits.length === before, `가짜 서버로 ${hits.length - before}번 요청`)
 
   // 8. 인터넷이 없으면 조용히 OFFLINE
-  const e3 = { ...env, RAONTREE_UPDATE_API: 'http://127.0.0.1:9/none' }
+  const e3 = { ...env, RAONTREE_UPDATE_API: 'http://127.0.0.1:9/none', RAONTREE_UPDATE_PAGE: 'http://127.0.0.1:9/none' }
   out = await run(d2, ['check'], e3)
   check('인터넷이 안 되면 OFFLINE 으로 조용히 넘어간다', out === 'OFFLINE', out)
 } finally {
@@ -119,7 +128,7 @@ try {
 }
 const ps1 = readFileSync(new URL('./update.ps1', import.meta.url), 'utf8')
 check('윈도우 update.ps1: 확인값 대조·주소 제한·같은 자리 교체가 들어 있다 (내용 검사만, 실행은 못 함)',
-  ps1.includes('Get-FileHash') && ps1.includes("$env:RAONTREE_UPDATE_TEST -eq '1'") && ps1.includes('https://github.com/$Repo/releases/download') && ps1.includes('Move-Item -LiteralPath $file -Destination $Html'))
+  ps1.includes('Get-FileHash') && ps1.includes('/releases/latest"') && ps1.includes("$env:RAONTREE_UPDATE_TEST -eq '1'") && ps1.includes('https://github.com/$Repo/releases/download') && ps1.includes('Move-Item -LiteralPath $file -Destination $Html'))
 const bat = readFileSync(new URL('./Start.bat', import.meta.url), 'utf8')
 check('윈도우 Start.bat: 켤 때 update.ps1 을 부른 뒤 연다', bat.indexOf('update.ps1') > 0 && bat.indexOf('update.ps1') < bat.indexOf('start ""'))
 

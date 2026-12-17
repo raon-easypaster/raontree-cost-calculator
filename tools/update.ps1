@@ -25,8 +25,16 @@ function Get-AppVersion([string]$Path) {
 
 try {
   $cur = Get-AppVersion $Html
-  $rel = Invoke-RestMethod -Uri $Api -TimeoutSec 8 -Headers @{ 'User-Agent' = 'RaontreeCost-Updater'; Accept = 'application/vnd.github+json' }
-  $tag = ([string]$rel.tag_name) -replace '^v', ''
+  $tag = ''
+  try {
+    $rel = Invoke-RestMethod -Uri $Api -TimeoutSec 8 -Headers @{ 'User-Agent' = 'RaontreeCost-Updater'; Accept = 'application/vnd.github+json' }
+    $tag = ([string]$rel.tag_name) -replace '^v', ''
+  } catch {
+    # API 횟수 제한(시간당 60번)에 걸리면 releases/latest 페이지가 넘겨 주는 주소(.../tag/v버전)로 알아냄
+    $page = Invoke-WebRequest -Uri "https://github.com/$Repo/releases/latest" -UseBasicParsing -TimeoutSec 8
+    $final = if ($page.BaseResponse.ResponseUri) { [string]$page.BaseResponse.ResponseUri } else { [string]$page.BaseResponse.RequestMessage.RequestUri }
+    if ($final -match '/tag/v?(\d+\.\d+\.\d+)$') { $tag = $Matches[1] }
+  }
   if ($tag -notmatch '^\d+\.\d+\.\d+$') { exit 0 }
   if ([version]$tag -le [version]$cur) { exit 0 }
 
