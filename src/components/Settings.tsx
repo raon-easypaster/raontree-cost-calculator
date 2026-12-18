@@ -10,9 +10,22 @@ import { fmtDateTime, parseNumber } from '../lib/format'
 import { BasisNote, Confirm, SelectInput, TextInput } from './ui'
 import { CURRENT_VERSION, readPrefs, writePrefs } from '../lib/updatePrefs'
 import { RELEASES_PAGE } from '../lib/update'
+import { HELP_VIDEO_LENGTH, HELP_VIDEO_URL, MANUAL_URL } from '../lib/help'
 
 function emptyData(settings: AppData['settings']): AppData {
   return { schemaVersion: SCHEMA_VERSION, ingredients: [], roastedBeans: [], roastBatches: [], blends: [], menus: [], snapshots: [], fixedCosts: [], settings, updatedAt: new Date().toISOString() }
+}
+
+function HelpPanel() {
+  return (
+    <div className="panel">
+      <h2>사용법</h2>
+      <p>
+        <a href={HELP_VIDEO_URL} target="_blank" rel="noreferrer">▶ 사용법 영상 보기</a> ({HELP_VIDEO_LENGTH}) · <a href={MANUAL_URL} target="_blank" rel="noreferrer">사용설명서</a>
+      </p>
+      <p className="hint">켜기부터 재료·로스팅·레시피·가격 입력·고정비·대시보드·백업까지 차례로 보여 줍니다. 인터넷이 연결되어 있어야 열립니다.</p>
+    </div>
+  )
 }
 
 function UpdatePanel() {
@@ -127,6 +140,7 @@ export function Settings() {
       <div className="settings-grid">
         <StorePanel />
         <UpdatePanel />
+        <HelpPanel />
         <div className="panel">
           <h2>기본값</h2>
           <TextInput label="새 메뉴의 기본 목표 원가율" suffix="%" inputMode="decimal" value={target} onChange={setTarget} error={targetErr} />

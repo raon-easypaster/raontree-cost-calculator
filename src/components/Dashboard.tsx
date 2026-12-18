@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { HELP_VIDEO_LENGTH, HELP_VIDEO_URL, MANUAL_URL } from '../lib/help'
 import { useStore } from '../store'
 import { MENU_CATEGORIES, TEMPERATURES } from '../lib/types'
 import { computeMenu, menuMetrics, recentPriceChanges, type Channel } from '../lib/cost'
@@ -38,6 +39,9 @@ export function Dashboard({ onOpenMenu }: { onOpenMenu: (id: string) => void }) 
           <h1>대시보드</h1>
           <p className="sub">
             모든 금액은 <BasisNote /> 입니다. {hasSample && <><SampleBadge /> · <SampleBadge label="가상 레시피" /> 표시 항목의 재료 가격·사용량은 실제가 아닌 연습용입니다.</>}
+          </p>
+          <p className="sub help-line">
+            처음이세요? <a href={HELP_VIDEO_URL} target="_blank" rel="noreferrer">▶ 사용법 영상 보기 ({HELP_VIDEO_LENGTH})</a> · <a href={MANUAL_URL} target="_blank" rel="noreferrer">사용설명서</a>
           </p>
         </div>
         <div className="seg" role="group" aria-label="비교 기준">
