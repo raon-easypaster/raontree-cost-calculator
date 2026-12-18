@@ -23,7 +23,7 @@ function HelpPanel() {
       <p>
         <a href={HELP_VIDEO_URL} target="_blank" rel="noreferrer">▶ 사용법 영상 보기</a> ({HELP_VIDEO_LENGTH}) · <a href={MANUAL_URL} target="_blank" rel="noreferrer">사용설명서</a>
       </p>
-      <p className="hint">켜기부터 재료·로스팅·레시피·가격 입력·고정비·대시보드·백업까지 차례로 보여 줍니다. 인터넷이 연결되어 있어야 열립니다.</p>
+      <p className="hint">켜기부터 재료·로스팅·원두 가격·레시피·가격 입력·고정비·대시보드·백업까지 차례로 보여 줍니다. 인터넷이 연결되어 있어야 열립니다.</p>
     </div>
   )
 }

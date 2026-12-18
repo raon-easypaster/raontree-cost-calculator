@@ -14,7 +14,7 @@ if (!existsSync(CHROME)) {
 }
 // 공개판 기대 글. 개인판(SMOKE_PROFILE=private)은 private/smoke-expect.json 의 글을 더 본다
 const checks = [
-  ['dashboard', ['대시보드', '메뉴별 원가 비교', '사용법 영상 보기', 'watch?v=kgg6kGRR9Cs', 'manual.html']],
+  ['dashboard', ['대시보드', '메뉴별 원가 비교', '사용법 영상 보기', 'watch?v=04EKo6bsjO8', 'manual.html']],
   ['ingredients', ['재료', '우유']],
   ['roasting', ['로스팅', '원두 A (가상 예시)']],
   ['roasting', ['원두 가격 책정', '권장 판매가', '생두값 대비', '18,824원']], // 원두 A: 생두 15,000원·감량 15%·추가 1,000원 → 1kg 18,824원
@@ -22,7 +22,7 @@ const checks = [
   ['menus/menu_latte_hot', ['1,056.47원']],
   ['prices', ['가격 일괄 입력', '메뉴 판매가']],
   ['fixed', ['고정비', '전기세', '인건비3']],
-  ['settings', ['매장 정보', '백업 파일 내려받기', '사용법 영상 보기', 'watch?v=kgg6kGRR9Cs', 'manual.html']],
+  ['settings', ['매장 정보', '백업 파일 내려받기', '사용법 영상 보기', 'watch?v=04EKo6bsjO8', 'manual.html']],
 ]
 if (process.env.SMOKE_PROFILE === 'private') {
   for (const [route, words] of JSON.parse(readFileSync(new URL('../private/smoke-expect.json', import.meta.url), 'utf8'))) checks.push([route, words])
