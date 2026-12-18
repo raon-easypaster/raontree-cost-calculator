@@ -3,6 +3,7 @@ import { useStore } from '../store'
 import type { Blend, BlendComponent, RoastBatch, RoastedBean, SourceRef } from '../lib/types'
 import { blendCost, computeRoast, findBlendCycle, latestBatch, menusUsingSource, roastedBeanCost, sourceName, sourceUsage, validateBlend } from '../lib/cost'
 import { fmtNum, fmtPct, fmtUnitPrice, fmtWon, newId, parseNumber, todayStr } from '../lib/format'
+import { BeanPricing } from './BeanPricing'
 import { Badge, BasisNote, Confirm, Empty, Modal, SampleBadge, SelectInput, TextInput } from './ui'
 
 // ───────────── 로스팅 배치 등록 ─────────────
@@ -353,6 +354,9 @@ export function Roasting() {
           })}
         </ul>
       )}
+
+      <h2 id="bean-pricing">원두 가격 책정</h2>
+      <BeanPricing />
 
       <div className="section-head">
         <h2>원두 혼합</h2>

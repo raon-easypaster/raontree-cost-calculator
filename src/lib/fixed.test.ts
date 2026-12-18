@@ -73,4 +73,15 @@ describe('매장 정보·구조 버전 2', () => {
     b.data.fixedCosts[0].amount = -1
     expect(parseBackup(JSON.stringify(b)).ok).toBe(false)
   })
+
+  it('원두 가격 책정 설정: 없어도 복원되고, 있으면 저장·복원되며, 잘못되면 거부한다', () => {
+    const d = createSampleData()
+    expect(parseBackup(JSON.stringify(makeBackup(d))).ok).toBe(true)
+    const bp = { mode: 'multiple' as const, targetRate: 45, multiple: 3.5, packCost: { 100: 300, 200: null, 500: 600, 1000: 900 } }
+    const r = parseBackup(JSON.stringify(makeBackup({ ...d, settings: { ...d.settings, beanPricing: bp } })))
+    expect(r.ok && r.data.settings.beanPricing).toEqual(bp)
+    const bad = JSON.parse(JSON.stringify(makeBackup({ ...d, settings: { ...d.settings, beanPricing: bp } })))
+    bad.data.settings.beanPricing.targetRate = 0
+    expect(parseBackup(JSON.stringify(bad)).ok).toBe(false)
+  })
 })

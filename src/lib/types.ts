@@ -204,6 +204,8 @@ export interface Settings {
   operatingDaysPerMonth: number // 월 영업일수
   dailyCupsEstimate: number | null // 하루 예상 판매량(잔·개). null = 미입력
   store: StoreInfo // 화면 아래·인쇄 카드에 표시
+  /** 원두 가격 책정 설정 (없으면 기본값: 원가율 40%, 포장비 미입력) */
+  beanPricing?: import('./beanPricing').BeanPricingSettings
 }
 
 export interface StoreInfo {

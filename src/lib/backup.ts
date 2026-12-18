@@ -3,6 +3,7 @@
 import { SCHEMA_VERSION, type AppData } from './types'
 import { findBlendCycle } from './cost'
 import { DEFAULT_OPERATING_DAYS, defaultFixedCosts, defaultStoreInfo } from './fixed'
+import { validateBeanPricing } from './beanPricing'
 
 export const BACKUP_APP = 'raontree-cost-calculator'
 
@@ -106,6 +107,10 @@ export function validateData(d: Obj): string[] {
     if (!(cups === null || (isNum(cups) && cups > 0))) errs.push('하루 예상 판매량 값이 올바르지 않습니다.')
     const st = d.settings.store
     if (!isObj(st) || !isStr(st.name) || !isStr(st.address) || !isStr(st.phone)) errs.push('매장 정보 값이 올바르지 않습니다.')
+    if (d.settings.beanPricing !== undefined) {
+      const e = validateBeanPricing(d.settings.beanPricing)
+      if (e) errs.push(e)
+    }
   }
   if (errs.length) return errs
 

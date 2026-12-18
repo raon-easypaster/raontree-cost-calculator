@@ -279,3 +279,18 @@ details summary { cursor: pointer; font-weight: 600; color: var(--brown-2); padd
 .btn-big { font-size: 1.05rem; padding: 0.65rem 1.4rem; }
 .check-line { display: flex; gap: 0.4rem; align-items: center; cursor: pointer; }
 @media (max-width: 680px) { .update-bell span { display: none; } .update-modal { height: auto; max-height: 100dvh; } }
+
+/* 원두 가격 책정 */
+.bean-pricing-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1rem; align-items: start; }
+.bean-pricing-form .bean-pack-inputs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; }
+.bean-pricing-form .form-actions, .bean-pricing-form > p { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 0; }
+.bean-price-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 0.8rem 1rem; margin: 0.8rem 0; }
+.bean-price-card h3 { margin: 0 0 0.4rem; }
+.bean-basis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; margin: 0.2rem 0 0.3rem; }
+.bean-basis div { background: #f8f4ee; border-radius: 8px; padding: 0.35rem 0.6rem; }
+.bean-basis dt { font-size: 0.78rem; color: var(--muted, #6b5d50); }
+.bean-basis dd { margin: 0; font-variant-numeric: tabular-nums; }
+@media (max-width: 680px) {
+  .bean-pricing-form { grid-template-columns: 1fr; }
+  .bean-pricing-form .bean-pack-inputs, .bean-basis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
